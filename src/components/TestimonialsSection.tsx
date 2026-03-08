@@ -73,7 +73,7 @@ const stats = [
   { value: 10000, suffix: "+", label: "Пользователей" },
   { value: 50000, suffix: "+", label: "Привычек создано" },
   { value: 1000000, suffix: "+", label: "Дней отслежено" },
-  { value: 48, suffix: "", label: "Средняя оценка", isStar: true, decimal: true },
+  { value: 25000, suffix: "+", label: "Панчей друзьям 👊" },
 ];
 
 const TestimonialsSection = () => {
