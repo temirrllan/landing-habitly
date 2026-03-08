@@ -28,7 +28,7 @@ const VideoSection = () => {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="relative aspect-video rounded-3xl overflow-hidden shadow-elevated bg-card"
+          className="relative aspect-[9/16] max-w-sm mx-auto rounded-3xl overflow-hidden shadow-elevated bg-card"
         >
           {VIDEO_ID && isPlaying ? (
             <iframe
