@@ -20,6 +20,7 @@ const Navbar = () => {
           <a href="#features" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Возможности</a>
           <a href="#screenshots" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Скриншоты</a>
           <a href="#video" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Видео</a>
+          <a href="#faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">FAQ</a>
           <a
             href={TELEGRAM_LINK}
             target="_blank"
@@ -43,6 +44,7 @@ const Navbar = () => {
           <a href="#features" onClick={() => setOpen(false)} className="py-2 text-sm font-medium text-muted-foreground">Возможности</a>
           <a href="#screenshots" onClick={() => setOpen(false)} className="py-2 text-sm font-medium text-muted-foreground">Скриншоты</a>
           <a href="#video" onClick={() => setOpen(false)} className="py-2 text-sm font-medium text-muted-foreground">Видео</a>
+          <a href="#faq" onClick={() => setOpen(false)} className="py-2 text-sm font-medium text-muted-foreground">FAQ</a>
           <a
             href={TELEGRAM_LINK}
             target="_blank"
