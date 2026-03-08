@@ -94,10 +94,9 @@ const TestimonialsSection = () => {
           {stats.map((stat) => (
             <AnimatedStat
               key={stat.label}
-              value={stat.decimal ? stat.value / 10 : stat.value}
-              suffix={stat.decimal ? "" : stat.suffix}
+              value={stat.value}
+              suffix={stat.suffix}
               label={stat.label}
-              isStar={stat.isStar}
               inView={inView}
             />
           ))}
