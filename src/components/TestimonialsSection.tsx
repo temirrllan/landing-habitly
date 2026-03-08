@@ -32,7 +32,6 @@ const AnimatedStat = ({ value, label, suffix = "", inView }: {
       <div className="font-display text-3xl md:text-4xl font-black text-gradient flex items-center justify-center gap-1">
         {count >= 1000000 ? `${(count / 1000000).toFixed(0)}M${suffix}` : count >= 1000 ? `${(count / 1000).toFixed(0)}K${suffix}` : `${count}${suffix}`}
       </div>
-      </div>
       <p className="text-sm text-muted-foreground mt-1 font-medium">{label}</p>
     </div>
   );
