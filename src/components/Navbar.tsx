@@ -28,7 +28,7 @@ const Navbar = () => {
 
         {/* Center CTA — appears on scroll */}
         <div
-          className={`hidden md:flex absolute left-1/2 -translate-x-1/2 transition-all duration-300 ${
+          className={`flex absolute left-1/2 -translate-x-1/2 transition-all duration-300 ${
             showCta ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
           }`}
         >
