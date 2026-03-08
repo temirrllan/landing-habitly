@@ -22,6 +22,62 @@ const Index = () => {
         <meta property="og:description" content="Бесплатный трекер привычек прямо в Telegram. Создавай, отслеживай, достигай!" />
         <meta property="og:type" content="website" />
         <link rel="canonical" href="https://habitly.app" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Что такое Habitly?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Habitly — это трекер привычек, который работает как Telegram Mini App. Вам не нужно скачивать отдельное приложение — просто откройте бота @CheckHabitlyBot и начните формировать полезные привычки."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Habitly бесплатный?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Да! Основной функционал полностью бесплатен. Вы можете создавать привычки, отслеживать прогресс и приглашать друзей без оплаты. Также доступны специальные пакеты привычек великих людей."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Как начать пользоваться?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Откройте Telegram, найдите бота @CheckHabitlyBot или перейдите по ссылке на нашем сайте. Нажмите «Start» — и вы уже в приложении. Никакой регистрации не требуется!"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Можно ли отслеживать привычки с друзьями?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Конечно! Вы можете приглашать друзей к своим привычкам, поддерживать друг друга и видеть прогресс каждого участника."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Что такое страйки и серии?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Страйк — это количество дней подряд, когда вы выполняли привычку. Habitly отслеживает дневные, недельные, месячные и годовые серии."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Что такое специальные пакеты привычек?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Это наборы привычек, вдохновлённые распорядком дня великих людей — Эйнштейна, Леонардо да Винчи и других. Попробуйте жить как гений!"
+                }
+              }
+            ]
+          })}
+        </script>
       </Helmet>
 
       <Navbar />
