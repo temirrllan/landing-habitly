@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Send } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import slothLogo from "@/assets/sloth-logo.png";
 
 const TELEGRAM_LINK = "https://t.me/CheckHabitlyBot";
