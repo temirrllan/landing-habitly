@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Send, Menu, X } from "lucide-react";
 import slothLogo from "@/assets/sloth-logo.png";
 
@@ -6,6 +6,16 @@ const TELEGRAM_LINK = "https://t.me/CheckHabitlyBot";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const [showCta, setShowCta] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      // Show CTA after scrolling past ~80% of viewport (hero area)
+      setShowCta(window.scrollY > window.innerHeight * 0.8);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass-card">
@@ -15,21 +25,29 @@ const Navbar = () => {
           <span className="font-display font-black text-xl">Habitly</span>
         </a>
 
+        {/* Center CTA — appears on scroll */}
+        <div
+          className={`hidden md:flex absolute left-1/2 -translate-x-1/2 transition-all duration-300 ${
+            showCta ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
+          }`}
+        >
+          <a
+            href={TELEGRAM_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-telegram text-telegram-foreground font-display font-bold text-sm px-5 py-2 rounded-xl hover:opacity-90 transition-opacity"
+          >
+            <Send className="w-4 h-4" />
+            Открыть в Telegram
+          </a>
+        </div>
+
         {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-6">
           <a href="#features" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Возможности</a>
           <a href="#screenshots" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Скриншоты</a>
           <a href="#video" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Видео</a>
           <a href="#faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">FAQ</a>
-          <a
-            href={TELEGRAM_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-telegram text-telegram-foreground font-display font-bold text-sm px-5 py-2.5 rounded-xl hover:opacity-90 transition-opacity"
-          >
-            <Send className="w-4 h-4" />
-            Открыть
-          </a>
         </div>
 
         {/* Mobile toggle */}
