@@ -1,5 +1,42 @@
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Star } from "lucide-react";
+import { useEffect, useRef, useState, useCallback } from "react";
+
+const useCountUp = (end: number, duration = 2000, startCounting = false) => {
+  const [count, setCount] = useState(0);
+  const hasAnimated = useRef(false);
+
+  useEffect(() => {
+    if (!startCounting || hasAnimated.current) return;
+    hasAnimated.current = true;
+
+    const startTime = performance.now();
+    const step = (now: number) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+      setCount(Math.floor(eased * end));
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [end, duration, startCounting]);
+
+  return count;
+};
+
+const AnimatedStat = ({ value, label, suffix = "", isStar = false, inView }: {
+  value: number; label: string; suffix?: string; isStar?: boolean; inView: boolean;
+}) => {
+  const count = useCountUp(value, 1800, inView);
+  return (
+    <div className="glass-card rounded-2xl p-5 text-center shadow-soft">
+      <div className="font-display text-3xl md:text-4xl font-black text-gradient flex items-center justify-center gap-1">
+        {count.toLocaleString()}{suffix}
+        {isStar && <Star className="w-6 h-6 fill-warm text-warm" />}
+      </div>
+      <p className="text-sm text-muted-foreground mt-1 font-medium">{label}</p>
+    </div>
+  );
+};
 
 const testimonials = [
   {
@@ -33,31 +70,36 @@ const testimonials = [
 ];
 
 const stats = [
-  { value: "10K+", label: "Пользователей" },
-  { value: "50K+", label: "Привычек создано" },
-  { value: "1M+", label: "Дней отслежено" },
-  { value: "4.8", label: "Средняя оценка", isStar: true },
+  { value: 10000, suffix: "+", label: "Пользователей" },
+  { value: 50000, suffix: "+", label: "Привычек создано" },
+  { value: 1000000, suffix: "+", label: "Дней отслежено" },
+  { value: 48, suffix: "", label: "Средняя оценка", isStar: true, decimal: true },
 ];
 
 const TestimonialsSection = () => {
+  const statsRef = useRef(null);
+  const inView = useInView(statsRef, { once: true, margin: "-100px" });
+
   return (
     <section id="reviews" className="py-20 md:py-28 px-4 bg-section-gradient">
       <div className="max-w-6xl mx-auto">
         {/* Stats */}
         <motion.div
+          ref={statsRef}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16"
         >
           {stats.map((stat) => (
-            <div key={stat.label} className="glass-card rounded-2xl p-5 text-center shadow-soft">
-              <div className="font-display text-3xl md:text-4xl font-black text-gradient flex items-center justify-center gap-1">
-                {stat.value}
-                {stat.isStar && <Star className="w-6 h-6 fill-warm text-warm" />}
-              </div>
-              <p className="text-sm text-muted-foreground mt-1 font-medium">{stat.label}</p>
-            </div>
+            <AnimatedStat
+              key={stat.label}
+              value={stat.decimal ? stat.value / 10 : stat.value}
+              suffix={stat.decimal ? "" : stat.suffix}
+              label={stat.label}
+              isStar={stat.isStar}
+              inView={inView}
+            />
           ))}
         </motion.div>
 
