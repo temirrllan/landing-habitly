@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { Star } from "lucide-react";
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const useCountUp = (end: number, duration = 2000, startCounting = false) => {
   const [count, setCount] = useState(0);
