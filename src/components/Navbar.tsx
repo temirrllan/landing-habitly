@@ -44,6 +44,7 @@ const Navbar = () => {
           <a href="#features" onClick={() => setOpen(false)} className="py-2 text-sm font-medium text-muted-foreground">Возможности</a>
           <a href="#screenshots" onClick={() => setOpen(false)} className="py-2 text-sm font-medium text-muted-foreground">Скриншоты</a>
           <a href="#video" onClick={() => setOpen(false)} className="py-2 text-sm font-medium text-muted-foreground">Видео</a>
+          <a href="#faq" onClick={() => setOpen(false)} className="py-2 text-sm font-medium text-muted-foreground">FAQ</a>
           <a
             href={TELEGRAM_LINK}
             target="_blank"
