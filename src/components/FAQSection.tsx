@@ -57,7 +57,7 @@ const FAQSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <Accordion type="single" collapsible className="space-y-3">
+          <Accordion type="single" collapsible className="space-y-3" onValueChange={(v) => v && trackEvent("faq_expand", { question: v })}>
             {faqs.map((faq, i) => (
               <AccordionItem
                 key={i}

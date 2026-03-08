@@ -36,6 +36,7 @@ const Navbar = () => {
             href={TELEGRAM_LINK}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent("cta_click", { location: "navbar" })}
             className="inline-flex items-center gap-2 bg-telegram text-telegram-foreground font-display font-bold text-sm px-5 py-2 rounded-xl hover:opacity-90 transition-opacity"
           >
             <Send className="w-4 h-4" />
