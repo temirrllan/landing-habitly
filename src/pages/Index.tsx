@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -8,8 +9,12 @@ import FAQSection from "@/components/FAQSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
+import { initScrollDepthTracking } from "@/lib/analytics";
 
 const Index = () => {
+  useEffect(() => {
+    return initScrollDepthTracking();
+  }, []);
   return (
     <>
       <Helmet>
