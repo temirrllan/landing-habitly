@@ -30,7 +30,7 @@ const AnimatedStat = ({ value, label, suffix = "", isStar = false, inView }: {
   return (
     <div className="glass-card rounded-2xl p-5 text-center shadow-soft">
       <div className="font-display text-3xl md:text-4xl font-black text-gradient flex items-center justify-center gap-1">
-        {count.toLocaleString()}{suffix}
+        {isStar ? (count / 1).toFixed(1) : count >= 1000000 ? `${(count / 1000000).toFixed(0)}M${suffix}` : count >= 1000 ? `${(count / 1000).toFixed(0)}K${suffix}` : `${count}${suffix}`}
         {isStar && <Star className="w-6 h-6 fill-warm text-warm" />}
       </div>
       <p className="text-sm text-muted-foreground mt-1 font-medium">{label}</p>
