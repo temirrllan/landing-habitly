@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Send, ArrowRight } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import slothLogo from "@/assets/sloth-logo.png";
 
 const TELEGRAM_LINK = "https://t.me/CheckHabitlyBot";
@@ -32,6 +33,7 @@ const CTASection = () => {
             href={TELEGRAM_LINK}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent("cta_click", { location: "bottom" })}
             className="inline-flex items-center gap-3 bg-telegram text-telegram-foreground font-display font-bold text-lg px-8 py-4 rounded-2xl shadow-elevated hover:scale-105 transition-transform"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}

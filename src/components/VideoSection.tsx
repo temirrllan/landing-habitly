@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 const VIDEO_ID = "qonWPjzOmbE";
 
@@ -40,7 +41,7 @@ const VideoSection = () => {
             />
           ) : (
             <button
-              onClick={() => setIsPlaying(true)}
+              onClick={() => { setIsPlaying(true); trackEvent("video_play"); }}
               className="absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-4 bg-hero-gradient cursor-pointer group"
               aria-label="Воспроизвести видео"
             >
