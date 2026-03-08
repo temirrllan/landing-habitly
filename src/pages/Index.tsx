@@ -87,6 +87,7 @@ const Index = () => {
         <FeaturesSection />
         <ScreenshotsSection />
         <VideoSection />
+        <TestimonialsSection />
         <FAQSection />
         <CTASection />
       </main>
