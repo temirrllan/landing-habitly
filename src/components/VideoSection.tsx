@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import { useState } from "react";
 
-const VIDEO_ID = ""; // Replace with actual YouTube video ID
+const VIDEO_ID = "qonWPjzOmbE";
 
 const VideoSection = () => {
   const [isPlaying, setIsPlaying] = useState(false);
