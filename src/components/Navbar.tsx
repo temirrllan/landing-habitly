@@ -10,12 +10,20 @@ const Navbar = () => {
   const [showCta, setShowCta] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Show CTA after scrolling past ~80% of viewport (hero area)
-      setShowCta(window.scrollY > window.innerHeight * 0.8);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    // Use IntersectionObserver on the hero section for reliable mobile detection
+    const hero = document.querySelector("section");
+    if (!hero) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Show CTA when hero is NOT intersecting (scrolled past it)
+        setShowCta(!entry.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(hero);
+    return () => observer.disconnect();
   }, []);
 
   return (
