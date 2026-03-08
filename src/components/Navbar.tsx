@@ -28,7 +28,7 @@ const Navbar = () => {
 
         {/* Center CTA — appears on scroll */}
         <div
-          className={`hidden md:flex absolute left-1/2 -translate-x-1/2 transition-all duration-300 ${
+          className={`flex absolute left-1/2 -translate-x-1/2 transition-all duration-300 ${
             showCta ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
           }`}
         >
@@ -37,10 +37,11 @@ const Navbar = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("cta_click", { location: "navbar" })}
-            className="inline-flex items-center gap-2 bg-telegram text-telegram-foreground font-display font-bold text-sm px-5 py-2 rounded-xl hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-1.5 md:gap-2 bg-telegram text-telegram-foreground font-display font-bold text-xs md:text-sm px-3 md:px-5 py-1.5 md:py-2 rounded-xl hover:opacity-90 transition-opacity"
           >
-            <Send className="w-4 h-4" />
-            Открыть в Telegram
+            <Send className="w-3.5 h-3.5 hidden md:block" />
+            <span className="md:hidden">Telegram</span>
+            <span className="hidden md:inline">Открыть в Telegram</span>
           </a>
         </div>
 
