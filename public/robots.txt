@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://habitly.app/sitemap.xml
+Sitemap: https://landing.eventmate.asia/sitemap.xml
