@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { Star } from "lucide-react";
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const useCountUp = (end: number, duration = 2000, startCounting = false) => {
   const [count, setCount] = useState(0);
@@ -23,15 +23,14 @@ const useCountUp = (end: number, duration = 2000, startCounting = false) => {
   return count;
 };
 
-const AnimatedStat = ({ value, label, suffix = "", isStar = false, inView }: {
-  value: number; label: string; suffix?: string; isStar?: boolean; inView: boolean;
+const AnimatedStat = ({ value, label, suffix = "", inView }: {
+  value: number; label: string; suffix?: string; inView: boolean;
 }) => {
   const count = useCountUp(value, 1800, inView);
   return (
     <div className="glass-card rounded-2xl p-5 text-center shadow-soft">
       <div className="font-display text-3xl md:text-4xl font-black text-gradient flex items-center justify-center gap-1">
-        {isStar ? (count / 1).toFixed(1) : count >= 1000000 ? `${(count / 1000000).toFixed(0)}M${suffix}` : count >= 1000 ? `${(count / 1000).toFixed(0)}K${suffix}` : `${count}${suffix}`}
-        {isStar && <Star className="w-6 h-6 fill-warm text-warm" />}
+        {count >= 1000000 ? `${(count / 1000000).toFixed(0)}M${suffix}` : count >= 1000 ? `${(count / 1000).toFixed(0)}K${suffix}` : `${count}${suffix}`}
       </div>
       <p className="text-sm text-muted-foreground mt-1 font-medium">{label}</p>
     </div>
@@ -73,7 +72,7 @@ const stats = [
   { value: 10000, suffix: "+", label: "Пользователей" },
   { value: 50000, suffix: "+", label: "Привычек создано" },
   { value: 1000000, suffix: "+", label: "Дней отслежено" },
-  { value: 48, suffix: "", label: "Средняя оценка", isStar: true, decimal: true },
+  { value: 25000, suffix: "+", label: "Панчей друзьям 👊" },
 ];
 
 const TestimonialsSection = () => {
@@ -94,10 +93,9 @@ const TestimonialsSection = () => {
           {stats.map((stat) => (
             <AnimatedStat
               key={stat.label}
-              value={stat.decimal ? stat.value / 10 : stat.value}
-              suffix={stat.decimal ? "" : stat.suffix}
+              value={stat.value}
+              suffix={stat.suffix}
               label={stat.label}
-              isStar={stat.isStar}
               inView={inView}
             />
           ))}
