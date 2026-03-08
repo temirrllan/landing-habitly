@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Send, Menu, X } from "lucide-react";
 import slothLogo from "@/assets/sloth-logo.png";
+import { trackEvent } from "@/lib/analytics";
 
 const TELEGRAM_LINK = "https://t.me/CheckHabitlyBot";
 
