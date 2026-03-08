@@ -30,6 +30,7 @@ const Index = () => {
         <FeaturesSection />
         <ScreenshotsSection />
         <VideoSection />
+        <FAQSection />
         <CTASection />
       </main>
       <Footer />
