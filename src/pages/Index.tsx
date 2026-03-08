@@ -5,6 +5,7 @@ import FeaturesSection from "@/components/FeaturesSection";
 import ScreenshotsSection from "@/components/ScreenshotsSection";
 import VideoSection from "@/components/VideoSection";
 import FAQSection from "@/components/FAQSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 
@@ -86,6 +87,7 @@ const Index = () => {
         <FeaturesSection />
         <ScreenshotsSection />
         <VideoSection />
+        <TestimonialsSection />
         <FAQSection />
         <CTASection />
       </main>
