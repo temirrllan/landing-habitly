@@ -22,7 +22,7 @@ const Index = () => {
         <meta property="og:title" content="Habitly — Трекер привычек в Telegram" />
         <meta property="og:description" content="Бесплатный трекер привычек прямо в Telegram. Создавай, отслеживай, достигай!" />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://habitly.app" />
+        <link rel="canonical" href="https://landing.eventmate.asia" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
